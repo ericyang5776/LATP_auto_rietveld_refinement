@@ -1,0 +1,36 @@
+data_LiTiPO5_Pnma_experimental
+_audit_creation_method              'Constructed from published experimental LiTiPO5 (LiTiOPO4) Pnma structure data'
+_chemical_name_common               'Lithium titanium oxyphosphate'
+_chemical_formula_sum               'Li Ti P O5'
+_chemical_formula_structural        'LiTiPO5'
+_cell_length_a                      7.4000
+_cell_length_b                      6.3752
+_cell_length_c                      7.2347
+_cell_angle_alpha                   90
+_cell_angle_beta                    90
+_cell_angle_gamma                   90
+_cell_formula_units_Z               4
+_space_group_name_H-M_alt           'P n m a'
+_space_group_IT_number              62
+
+loop_
+_atom_site_label
+_atom_site_type_symbol
+_atom_site_symmetry_multiplicity
+_atom_site_fract_x
+_atom_site_fract_y
+_atom_site_fract_z
+_atom_site_occupancy
+Li1  Li  4  0.000  0.000  0.000  1.0
+Ti1  Ti  4  0.329  0.750  0.220  1.0
+P1   P   4  0.373  0.250  0.125  1.0
+O1   O   4  0.107  0.750  0.161  1.0
+O2   O   4  0.798  0.750 -0.006  1.0
+O3   O   4  0.055  0.250  0.487  1.0
+O4   O   8  0.873  0.435  0.243  1.0
+
+# Reference:
+# A. Robertson, J. F. Fletcher, J. M. S. Skakle, A. R. West,
+# Journal of Solid State Chemistry 109 (1994) 53-59.
+# DOI: 10.1006/jssc.1994.1070
+# Reported structure: orthorhombic Pnma, Z = 4.

@@ -1,0 +1,36 @@
+# Python caches & environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+*.egg-info/
+
+# Raw experimental XRD data (keep proprietary lab measurements out of Git)
+*.raw
+*.RAW
+*.xrdml
+*.XRDML
+*.brml
+*.xye
+*.xy
+*.dat
+
+# GSAS-II refinement outputs & temporary files
+*.gpx
+*.bak*.gpx
+*.lst
+*.log
+*.instprm
+*.npz
+_trials/
+_assets/
+*_refinement/
+refinement_output/
+
+# Reports, slides & OS junk
+*.pptx
+*.xlsx
+.DS_Store
+Thumbs.db
+desktop.ini

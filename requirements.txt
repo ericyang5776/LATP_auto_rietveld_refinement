@@ -1,0 +1,6 @@
+# Core numerical & plotting dependencies
+# Note: GSAS-II itself should be installed via the official GSAS-II Conda/standalone installer
+# (which already includes compatible versions of numpy, scipy, and matplotlib).
+numpy>=1.24
+scipy>=1.10
+matplotlib>=3.7

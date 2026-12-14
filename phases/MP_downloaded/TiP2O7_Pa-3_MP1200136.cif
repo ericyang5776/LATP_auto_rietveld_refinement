@@ -1,0 +1,28 @@
+data_TiP2O7_Pa3_MP1200136
+# Cubic TiP2O7 (subcell Pa-3, No. 205, Z=4)
+# Provenance: Fractional coordinates from Materials Project mp-1200136 (Pa-3, exact cubic),
+#   initial lattice parameter set to experimental subcell a = 7.878 A (ICSD 189807 / JCPDS 052-1470).
+_chemical_name_common             'Titanium pyrophosphate (subcell)'
+_chemical_formula_sum             'O7 P2 Ti'
+_cell_length_a                     7.8780
+_cell_length_b                     7.8780
+_cell_length_c                     7.8780
+_cell_angle_alpha                 90.0000
+_cell_angle_beta                  90.0000
+_cell_angle_gamma                 90.0000
+_cell_formula_units_Z             4
+_symmetry_space_group_name_H-M    'P a -3'
+_symmetry_Int_Tables_number       205
+
+loop_
+_atom_site_label
+_atom_site_type_symbol
+_atom_site_fract_x
+_atom_site_fract_y
+_atom_site_fract_z
+_atom_site_occupancy
+_atom_site_U_iso_or_equiv
+  Ti1  Ti  0.00000  0.00000  0.00000  1.0000  0.0080
+  P1   P   0.38866  0.38866  0.38866  1.0000  0.0080
+  O1   O   0.50000  0.50000  0.50000  1.0000  0.0200
+  O2   O   0.08471  0.94202  0.21366  1.0000  0.0150

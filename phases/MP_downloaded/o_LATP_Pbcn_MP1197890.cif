@@ -1,0 +1,38 @@
+data_o_LATP_Pbcn_MP1197890
+# Orthorhombic anti-NASICON o-LATP: Li1.8Al0.8Ti1.2(PO4)3 (Space Group Pbcn, No. 60, Z=4)
+# Provenance: Framework symmetry & fractional coordinates extracted with 0.0000 A tolerance
+#   from Materials Project mp-1197890 (Li2Ti2(PO4)3, Pbcn / Sc2(WO4)3-type anti-NASICON).
+#   Initial cell set to experimental KPG sintered LATP values (a=11.827, b=8.446, c=8.514 A, V=850.5 A^3);
+#   octahedral 8d M-site set to Ti0.60/Al0.40 (x=0.80 Al-enriched composition, closable by refinement).
+#   Verified bond lengths: (Ti,Al)-O = 1.88-2.01 A (mean 1.95 A), P-O = 1.49-1.51 A (mean 1.50 A).
+_chemical_name_common             'Orthorhombic Al-rich LATP (anti-NASICON)'
+_chemical_formula_sum             'Li1.8 Al0.8 Ti1.2 O12 P3'
+_cell_length_a                    11.8270
+_cell_length_b                     8.4460
+_cell_length_c                     8.5140
+_cell_angle_alpha                 90.0000
+_cell_angle_beta                  90.0000
+_cell_angle_gamma                 90.0000
+_cell_formula_units_Z             4
+_symmetry_space_group_name_H-M    'P b c n'
+_symmetry_Int_Tables_number       60
+
+loop_
+_atom_site_label
+_atom_site_type_symbol
+_atom_site_fract_x
+_atom_site_fract_y
+_atom_site_fract_z
+_atom_site_occupancy
+_atom_site_U_iso_or_equiv
+  Li1  Li  0.18122  0.71426  0.72006  0.9000  0.0250
+  Ti1  Ti  0.38806  0.74741  0.53836  0.6000  0.0080
+  Al1  Al  0.38806  0.74741  0.53836  0.4000  0.0080
+  P1   P   0.50000  0.46055  0.75000  1.0000  0.0080
+  P2   P   0.35255  0.89553  0.89403  1.0000  0.0080
+  O1   O   0.41969  0.64652  0.33728  1.0000  0.0150
+  O2   O   0.43065  0.55886  0.64074  1.0000  0.0150
+  O3   O   0.53036  0.84402  0.56145  1.0000  0.0150
+  O4   O   0.22777  0.67302  0.51323  1.0000  0.0150
+  O5   O   0.32231  0.83706  0.73190  1.0000  0.0150
+  O6   O   0.34411  0.92690  0.39523  1.0000  0.0150
