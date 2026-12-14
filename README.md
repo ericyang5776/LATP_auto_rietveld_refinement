@@ -1,32 +1,32 @@
 # Automated GSAS-II Rietveld Refinement for LATP Solid Electrolytes
 
-An automated, physics-informed **GSAS-II** Rietveld refinement pipeline for powder X-ray diffraction (XRD) analysis of sintered **LATP** ($\text{Li}_{1+x}\text{Al}_x\text{Ti}_{2-x}(\text{PO}_4)_3$) NASICON solid-state electrolytes.
+An automated, physics-informed **GSAS-II** Rietveld refinement pipeline for powder X-ray diffraction (XRD) analysis of sintered **LATP** (Li<sub>1+<i>x</i></sub>Al<sub><i>x</i></sub>Ti<sub>2−<i>x</i></sub>(PO<sub>4</sub>)<sub>3</sub>) NASICON solid-state electrolytes.
 
-Built on subsolidus phase-equilibrium principles of the $\text{Li}_2\text{O}\text{–}\text{TiO}_2\text{–}\text{P}_2\text{O}_5(\text{–}\text{Al}_2\text{O}_3)$ system, `auto_refine_latp.py` performs end-to-end raw XRD ingestion, residual-guided forward phase selection, guarded multi-stage Rietveld refinement, and publication-quality batch reporting—while strictly respecting the **5 wt% semi-quantitative reliability boundary** of laboratory powder XRD.
+Built on subsolidus phase-equilibrium principles of the Li<sub>2</sub>O–TiO<sub>2</sub>–P<sub>2</sub>O<sub>5</sub>(–Al<sub>2</sub>O<sub>3</sub>) system, `auto_refine_latp.py` performs end-to-end raw XRD ingestion, residual-guided forward phase selection, guarded multi-stage Rietveld refinement, and publication-quality batch reporting—while strictly respecting the **5 wt% semi-quantitative reliability boundary** of laboratory powder XRD.
 
 ---
 
 ## Theoretical Foundation
 
 The phase selection rules and curated crystallographic library in this repository are grounded in the companion technical mini-review, [`docs/Mini_Review_Li2O-TiO2-P2O5_Ternary_System_and_LATP_SSR.pdf`](./docs/Mini_Review_Li2O-TiO2-P2O5_Ternary_System_and_LATP_SSR.pdf), which covers:
-- **Subsolidus phase equilibria** in the $\text{Li}_2\text{O}\text{–}\text{TiO}_2\text{–}\text{P}_2\text{O}_5$ ternary system and solid-state reaction (SSR) pathways for LATP synthesis.
-- **Secondary-phase formation mechanisms** arising from $\text{Li}_2\text{O}$ volatilization, local P/Ti/Al non-stoichiometry, and sintering kinetics (e.g., $\text{LiTiOPO}_4$, $\text{AlPO}_4$, $\text{Li}_4\text{P}_2\text{O}_7$, $\text{TiO}_2$, $\text{Li}_3\text{PO}_4$, $\text{TiP}_2\text{O}_7$).
-- **Al-rich anti-NASICON polymorphism** ($\text{Li}_{1.8}\text{Al}_{0.8}\text{Ti}_{1.2}(\text{PO}_4)_3$, orthorhombic $Pbcn$) formed when local $\text{Al}^{3+}$ incorporation exceeds the rhombohedral $R\bar{3}c$ solubility limit.
+- **Subsolidus phase equilibria** in the Li<sub>2</sub>O–TiO<sub>2</sub>–P<sub>2</sub>O<sub>5</sub> ternary system and solid-state reaction (SSR) pathways for LATP synthesis.
+- **Secondary-phase formation mechanisms** arising from Li<sub>2</sub>O volatilization, local P/Ti/Al non-stoichiometry, and sintering kinetics (e.g., LiTiOPO<sub>4</sub>, AlPO<sub>4</sub>, Li<sub>4</sub>P<sub>2</sub>O<sub>7</sub>, TiO<sub>2</sub>, Li<sub>3</sub>PO<sub>4</sub>, TiP<sub>2</sub>O<sub>7</sub>).
+- **Al-rich anti-NASICON polymorphism** (Li<sub>1.8</sub>Al<sub>0.8</sub>Ti<sub>1.2</sub>(PO<sub>4</sub>)<sub>3</sub>, orthorhombic *Pbcn*) formed when local Al<sup>3+</sup> incorporation exceeds the rhombohedral $R\bar{3}c$ solubility limit.
 
 ---
 
 ## Key Features
 
 - **Universal Raw XRD Loader (No Intermediate Export Required)**
-  - Natively decodes **Rigaku Ultima IV binary `.raw`** files (`FI\x00\x00` header—automatically extracting goniometer radius, $\text{Cu } K\alpha_1/K\alpha_2$ wavelengths, $2\theta$ range, step size, and `float32` counts into counting-statistics `.xye` files without HighScore Plus).
+  - Natively decodes **Rigaku Ultima IV binary `.raw`** files (`FI\x00\x00` header—automatically extracting goniometer radius, Cu Kα<sub>1</sub>/Kα<sub>2</sub> wavelengths, 2*θ* range, step size, and `float32` counts into counting-statistics `.xye` files without HighScore Plus).
   - Directly ingests **PANalytical `.xrdml`**, **GSAS-STD ASCII `.RAW`**, **Bruker binary `.raw`/`.brml`**, and standard ASCII **`.xye`/`.xy`/`.dat`**.
 - **Evidence-Gated Parsimonious Forward Phase Selection**
   - Starts from a 1-phase rhombohedral LATP ($R\bar{3}c$) baseline and adds candidate secondary phases iteratively **only** when statistically and crystallographically justified.
-  - Enforces an early-stop parsimony gate: stops adding phases once fewer phases already achieve a clean fit ($R_\text{wp} \le \text{threshold}$ and no prominent unexplained Bragg peak remains).
-  - Enforces physical unit-cell drift bounds ($|\Delta V / V_0| \le 6.5\%$) and flags all refined secondary phases below **5 wt%** as `SEMI-QUANT (<5 wt%)`.
+  - Enforces an early-stop parsimony gate: stops adding phases once fewer phases already achieve a clean fit (*R*<sub>wp</sub> ≤ threshold and no prominent unexplained Bragg peak remains).
+  - Enforces physical unit-cell drift bounds (|Δ*V* / *V*<sub>0</sub>| ≤ 6.5%) and flags all refined secondary phases below **5 wt%** as `SEMI-QUANT (<5 wt%)`.
 - **Guarded 5-Stage GSAS-II Refinement Engine**
   - Automatically adapts to both high-resolution (`0.02°`) and coarse-step/high-count (`0.05°–0.10°`) scans via 3-point parabolic specimen-displacement estimation and conservative low-wt% secondary-cell locking.
-  - Includes automatic collapse guards for GSAS-II isotropic crystallite size, checkpoint/rollback protection for Suortti surface roughness (`SurfRoughA`), and optional Stage-5 structural polishing (LATP framework `xyz` coordinates and `o_LATP_Pbcn` octahedral $\text{Al}/\text{Ti}$ site occupancy).
+  - Includes automatic collapse guards for GSAS-II isotropic crystallite size, checkpoint/rollback protection for Suortti surface roughness (`SurfRoughA`), and optional Stage-5 structural polishing (LATP framework `xyz` coordinates and `o_LATP_Pbcn` octahedral Al/Ti site occupancy).
 - **Parallel Batch Execution & Automated Reporting**
   - Multi-process execution (`--workers N`) producing per-sample `.gpx`, `.lst`, `.xye`, `summary.json`, and 2-panel Rietveld fit plots, plus batch-level `batch_summary.csv`, `batch_summary.json`, `batch_summary.md`, and stacked-bar `batch_phase_summary.png`.
 
@@ -38,20 +38,20 @@ All structural CIF models are stored in [`phases/`](./phases/) and [`phases/MP_d
 
 | Role | Phase Key | Composition | Space Group | CIF Source |
 | :--- | :--- | :--- | :---: | :--- |
-| **Host** | `LATP_R3c` | $\text{Li}_{1.32}\text{Al}_{0.3}\text{Ti}_{1.7}(\text{PO}_4)_3$ | $R\bar{3}c$ | `d4qi01545b3_suppl.cif` (`data_002`, CCDC 2363483, auto-extracted) |
-| **Candidate** | `LiTiPO5_Pnma` | $\text{LiTiOPO}_4$ | $Pnma$ | `LiTiPO5_Pnma_experimental.cif` (fallback: `LiTiPO5.cif`) |
-| **Candidate** | `o_LATP_Pbcn` | $\text{Li}_{1.8}\text{Al}_{0.8}\text{Ti}_{1.2}(\text{PO}_4)_3$ | $Pbcn$ | `MP_downloaded/o_LATP_Pbcn_MP1197890.cif` (Materials Project `mp-1197890`) |
-| **Candidate** | `AlPO4_C2221` | $\text{AlPO}_4$ (cristobalite-type) | $C222_1$ | `AlPO4.cif` |
-| **Candidate** | `AlPO4_berlinite` | $\text{AlPO}_4$ (berlinite) | $P3_121$ | `AlPO4_berlinite.cif` |
-| **Candidate** | `Li4P2O7_P21c` | $\text{Li}_4\text{P}_2\text{O}_7$ (HT monoclinic) | $P2_1/c$ | `Li4P2O7.cif` |
-| **Candidate** | `Li4P2O7_beta_P-1` | $\beta\text{-Li}_4\text{P}_2\text{O}_7$ (LT triclinic) | $P\bar{1}$ | `MP_downloaded/beta_Li4P2O7_P-1_MP28450.cif` (`mp-28450`) |
-| **Candidate** | `TiO2_anatase` | $\text{TiO}_2$ (anatase) | $I4_1/amd$ | `TiO2_anatase.cif` |
-| **Candidate** | `TiO2_rutile` | $\text{TiO}_2$ (rutile) | $P4_2/mnm$ | `TiO2_rutile.cif` |
-| **Candidate** | `Li3PO4_Pnma` | $\gamma\text{-Li}_3\text{PO}_4$ | $Pnma$ | `MP_downloaded/gamma_Li3PO4_Pnma_MP2878.cif` (`mp-2878`) |
-| **Candidate** | `TiP2O7_Pa-3` | $\text{TiP}_2\text{O}_7$ | $Pa\bar{3}$ | `MP_downloaded/TiP2O7_Pa-3_MP1200136.cif` (`mp-1200136`) |
+| **Host** | `LATP_R3c` | Li<sub>1.32</sub>Al<sub>0.3</sub>Ti<sub>1.7</sub>(PO<sub>4</sub>)<sub>3</sub> | $R\bar{3}c$ | `d4qi01545b3_suppl.cif` (`data_002`, CCDC 2363483, auto-extracted) |
+| **Candidate** | `LiTiPO5_Pnma` | LiTiOPO<sub>4</sub> | *Pnma* | `LiTiPO5_Pnma_experimental.cif` (fallback: `LiTiPO5.cif`) |
+| **Candidate** | `o_LATP_Pbcn` | Li<sub>1.8</sub>Al<sub>0.8</sub>Ti<sub>1.2</sub>(PO<sub>4</sub>)<sub>3</sub> | *Pbcn* | `MP_downloaded/o_LATP_Pbcn_MP1197890.cif` (Materials Project `mp-1197890`) |
+| **Candidate** | `AlPO4_C2221` | AlPO<sub>4</sub> (cristobalite-type) | *C*222<sub>1</sub> | `AlPO4.cif` |
+| **Candidate** | `AlPO4_berlinite` | AlPO<sub>4</sub> (berlinite) | *P*3<sub>1</sub>21 | `AlPO4_berlinite.cif` |
+| **Candidate** | `Li4P2O7_P21c` | Li<sub>4</sub>P<sub>2</sub>O<sub>7</sub> (HT monoclinic) | *P*2<sub>1</sub>/*c* | `Li4P2O7.cif` |
+| **Candidate** | `Li4P2O7_beta_P-1` | β-Li<sub>4</sub>P<sub>2</sub>O<sub>7</sub> (LT triclinic) | $P\bar{1}$ | `MP_downloaded/beta_Li4P2O7_P-1_MP28450.cif` (`mp-28450`) |
+| **Candidate** | `TiO2_anatase` | TiO<sub>2</sub> (anatase) | *I*4<sub>1</sub>/*amd* | `TiO2_anatase.cif` |
+| **Candidate** | `TiO2_rutile` | TiO<sub>2</sub> (rutile) | *P*4<sub>2</sub>/*mnm* | `TiO2_rutile.cif` |
+| **Candidate** | `Li3PO4_Pnma` | γ-Li<sub>3</sub>PO<sub>4</sub> | *Pnma* | `MP_downloaded/gamma_Li3PO4_Pnma_MP2878.cif` (`mp-2878`) |
+| **Candidate** | `TiP2O7_Pa-3` | TiP<sub>2</sub>O<sub>7</sub> | $Pa\bar{3}$ | `MP_downloaded/TiP2O7_Pa-3_MP1200136.cif` (`mp-1200136`) |
 
-> **Why `o_LATP_Pbcn` ($\text{Li}_{1.8}\text{Al}_{0.8}\text{Ti}_{1.2}(\text{PO}_4)_3$, $Pbcn$) is included:**
-> In poorly homogenized or non-stoichiometric LATP synthesis routes, local Al-rich regions frequently crystallize into the orthorhombic $Pbcn$ anti-NASICON polymorph rather than (or alongside) $\text{AlPO}_4$. Its diagnostic reflections (`16.5°`, `21.1°`, `23.5°`, `24.8°`, `27.8°`, `28.5°`, `33.3°` $2\theta$, $\text{Cu } K\alpha$) cannot be indexed by standard $R\bar{3}c$ LATP, $\text{LiTiOPO}_4$, or $\text{AlPO}_4$. During Stage 5 polishing (when present at $\ge 10\text{ wt\%}$), the pipeline constrains and refines its octahedral $\text{Ti}/\text{Al}$ occupancy ($\text{occ}_\text{Ti} + \text{occ}_\text{Al} = 1$) to reflect the sample-specific Al enrichment.
+> **Why `o_LATP_Pbcn` (Li<sub>1.8</sub>Al<sub>0.8</sub>Ti<sub>1.2</sub>(PO<sub>4</sub>)<sub>3</sub>, *Pbcn*) is included:**
+> In poorly homogenized or non-stoichiometric LATP synthesis routes, local Al-rich regions frequently crystallize into the orthorhombic *Pbcn* anti-NASICON polymorph rather than (or alongside) AlPO<sub>4</sub>. Its diagnostic reflections (`16.5°`, `21.1°`, `23.5°`, `24.8°`, `27.8°`, `28.5°`, `33.3°` 2*θ*, Cu Kα) cannot be indexed by standard $R\bar{3}c$ LATP, LiTiOPO<sub>4</sub>, or AlPO<sub>4</sub>. During Stage 5 polishing (when present at ≥ 10 wt%), the pipeline constrains and refines its octahedral Ti/Al occupancy (occ<sub>Ti</sub> + occ<sub>Al</sub> = 1) to reflect sample-specific Al enrichment.
 
 ---
 
@@ -73,10 +73,10 @@ flowchart TD
 
 ### Guarded 5-Stage Refinement Sequence
 1. **Stage 1 (Scales + Background):** 10-term Chebyshev-1 background + non-negative phase scale factors.
-2. **Stage 2 (Specimen Displacement + Unit Cells):** Bragg-Brentano specimen `Shift` ($\mu\text{m}$) initialized from LATP `(113)` + host/secondary cell refinement with pseudo-tetragonal constraints on trace $C222_1\text{-AlPO}_4$ and automatic `$|\Delta V / V_0| > 6\%$` rollback.
-3. **Stage 3 (Axial Asymmetry + Microstrain):** Bounded Finger-Cox-Jephcoat `SH/L` $\in [0.005, 0.12]$ and isotropic microstrain (minor phases $< 8\text{ wt\%}$ linked to host LATP to prevent profile divergence).
-4. **Stage 4 (Crystallite Size + Surface Roughness):** Linked isotropic crystallite size with collapse guard (`Size < 0.05 µm` revert), followed by checkpointed Suortti surface roughness (`SurfRoughA` $\in [0.15, 1.60]$, `SurfRoughB = 0.25`) with automatic rollback if unstable.
-5. **Stage 5 (Optional Structural Polish):** Checkpointed refinement of LATP ($R\bar{3}c$) framework `xyz` positions (when LATP $\ge 20\text{ wt\%}$, $\text{Al}_1/\text{Ti}_1$ tied on $12c$) and `o_LATP_Pbcn` octahedral $\text{Ti}_1/\text{Al}_1$ occupancy (when $\ge 10\text{ wt\%}$).
+2. **Stage 2 (Specimen Displacement + Unit Cells):** Bragg-Brentano specimen `Shift` (μm) initialized from LATP `(113)` + host/secondary cell refinement with pseudo-tetragonal constraints on trace *C*222<sub>1</sub>-AlPO<sub>4</sub> and automatic |Δ*V* / *V*<sub>0</sub>| > 6% rollback.
+3. **Stage 3 (Axial Asymmetry + Microstrain):** Bounded Finger-Cox-Jephcoat `SH/L` ∈ [0.005, 0.12] and isotropic microstrain (minor phases < 8 wt% linked to host LATP to prevent profile divergence).
+4. **Stage 4 (Crystallite Size + Surface Roughness):** Linked isotropic crystallite size with collapse guard (`Size < 0.05 µm` revert), followed by checkpointed Suortti surface roughness (`SurfRoughA` ∈ [0.15, 1.60], `SurfRoughB = 0.25`) with automatic rollback if unstable.
+5. **Stage 5 (Optional Structural Polish):** Checkpointed refinement of LATP ($R\bar{3}c$) framework `xyz` positions (when LATP ≥ 20 wt%, Al<sub>1</sub>/Ti<sub>1</sub> tied on 12*c*) and `o_LATP_Pbcn` octahedral Ti<sub>1</sub>/Al<sub>1</sub> occupancy (when ≥ 10 wt%).
 
 ---
 
@@ -166,15 +166,15 @@ python -u auto_refine_latp.py \
 | `--output-dir` | *(required)* | Output directory for `.gpx`, plots, logs, and batch summary tables |
 | `--phases-dir` | `./phases` | Directory containing host and candidate `.cif` files |
 | `--max-phases` | `4` | Maximum total phases allowed per sample (host + secondary) |
-| `--good-rwp` | `8.0` | Parsimony early-stop $R_\text{wp}$ threshold (%) when no prominent unexplained peak remains |
+| `--good-rwp` | `8.0` | Parsimony early-stop *R*<sub>wp</sub> threshold (%) when no prominent unexplained peak remains |
 | `--unexplained-peak-pct` | `4.5` | Unexplained residual peak height (% of pattern max) that overrides early stopping |
-| `--min-wt-minor` | `1.0` | Minimum weight fraction (%) for accepting a minor phase with clear $R_\text{wp}$ reduction |
-| `--min-drwp-minor` | `0.60` | Minimum $\Delta R_\text{wp}$ (%) required to accept a 1.0–2.5 wt% minor phase |
-| `--min-wt-trace` | `0.60` | Absolute floor weight fraction (%) for high-scattering trace oxides (e.g., $\text{TiO}_2$) |
+| `--min-wt-minor` | `1.0` | Minimum weight fraction (%) for accepting a minor phase with clear *R*<sub>wp</sub> reduction |
+| `--min-drwp-minor` | `0.60` | Minimum Δ*R*<sub>wp</sub> (%) required to accept a 1.0–2.5 wt% minor phase |
+| `--min-wt-trace` | `0.60` | Absolute floor weight fraction (%) for high-scattering trace oxides (e.g., TiO<sub>2</sub>) |
 | `--strict-5wt` | `False` | Reject any candidate phase refining below ~2.5 wt% |
 | `--top-k-screen` | `4` | Number of top cosine-matched candidates trialed in GSAS-II per forward step |
 | `--n-bkg` | `10` | Number of Chebyshev-1 background coefficients |
-| `--polish-structure` / `--no-polish-structure` | `True` | Toggle Stage-5 LATP framework `xyz` & `o_LATP_Pbcn` $\text{Al}/\text{Ti}$ occupancy polish |
+| `--polish-structure` / `--no-polish-structure` | `True` | Toggle Stage-5 LATP framework `xyz` & `o_LATP_Pbcn` Al/Ti occupancy polish |
 | `--pattern` | `*` | Glob filter for selecting a subset of filenames (e.g., `'batchA_*'`) |
 | `--workers` | `1` | Number of parallel worker processes for batch runs |
 
@@ -192,15 +192,15 @@ python -u auto_refine_latp.py \
 ### Batch Summary (`<output-dir>/`)
 - `batch_summary.csv` & `batch_summary.json` — Machine-readable phase quantification and fit-quality table.
 - `batch_summary.md` — Clean Markdown report with `<5 wt%` semi-quantitative flags (`*`).
-- `batch_phase_summary.png` — Stacked phase-fraction bar chart paired with an $R_\text{wp}$ quality trend panel.
+- `batch_phase_summary.png` — Stacked phase-fraction bar chart paired with an *R*<sub>wp</sub> quality trend panel.
 
 ---
 
 ## Crystallographic Scope & Caveats
 
 1. **Semi-Quantitative Boundary (`< 5 wt%`):** Standard laboratory Bragg-Brentano Rietveld refinement loses quantitative accuracy below ~5 wt% due to peak overlap, background correlation, and microabsorption. Any secondary phase refined below 5 wt% is automatically tagged `[semi-quant <5%]` and should be interpreted as presence/trend evidence rather than exact mass fraction.
-2. **Crystalline Phases Only:** Weight fractions sum to 100% of the *crystalline* phases. If a sample contains substantial amorphous glassy grain-boundary phases (e.g., amorphous lithium phosphate), an internal standard (e.g., $\text{Si}$ or $\alpha\text{-Al}_2\text{O}_3$) is required for absolute amorphous quantification.
-3. **Out-of-Library Foreign Phases:** If a sample exhibits persistent unexplained peaks (`max_unexplained_rel_pct > 5%`) and elevated $R_\text{wp}$ after screening the curated `Li–Al–Ti–P–O` library, inspect the difference curve and verify elemental purity (e.g., SEM-EDS / ICP-OES) for foreign dopants, sintering aids, or furnace/milling cross-contamination rather than forcing extra library phases.
+2. **Crystalline Phases Only:** Weight fractions sum to 100% of the *crystalline* phases. If a sample contains substantial amorphous glassy grain-boundary phases (e.g., amorphous lithium phosphate), an internal standard (e.g., Si or α-Al<sub>2</sub>O<sub>3</sub>) is required for absolute amorphous quantification.
+3. **Out-of-Library Foreign Phases:** If a sample exhibits persistent unexplained peaks (`max_unexplained_rel_pct > 5%`) and elevated *R*<sub>wp</sub> after screening the curated `Li–Al–Ti–P–O` library, inspect the difference curve and verify elemental purity (e.g., SEM-EDS / ICP-OES) for foreign dopants, sintering aids, or furnace/milling cross-contamination rather than forcing extra library phases.
 
 ---
 
@@ -208,7 +208,7 @@ python -u auto_refine_latp.py \
 
 - **GSAS-II:** B. H. Toby & R. B. Von Dreele, *"GSAS-II: the genesis of a modern open-source all purpose crystallography software package"*, *J. Appl. Cryst.* **46**, 544–549 (2013).
 - **Host LATP Crystal Structure (`d4qi01545b3_suppl.cif`, CCDC 2363483):** M. S. Chambers et al., *Inorg. Chem. Front.*, 2024, DOI: [10.1039/D4QI01545B](https://doi.org/10.1039/D4QI01545B).
-- **Computed Secondary Reference Structures (`phases/MP_downloaded/`):** Sourced from the [Materials Project](https://next-gen.materialsproject.org/) (CC BY 4.0): `mp-1197890` (`o_LATP_Pbcn`), `mp-28450` ($\beta\text{-Li}_4\text{P}_2\text{O}_7$), `mp-2878` ($\gamma\text{-Li}_3\text{PO}_4$), and `mp-1200136` ($\text{TiP}_2\text{O}_7$).
+- **Computed Secondary Reference Structures (`phases/MP_downloaded/`):** Sourced from the [Materials Project](https://next-gen.materialsproject.org/) (CC BY 4.0): `mp-1197890` (`o_LATP_Pbcn`), `mp-28450` (β-Li<sub>4</sub>P<sub>2</sub>O<sub>7</sub>), `mp-2878` (γ-Li<sub>3</sub>PO<sub>4</sub>), and `mp-1200136` (TiP<sub>2</sub>O<sub>7</sub>).
 
 ---
 
